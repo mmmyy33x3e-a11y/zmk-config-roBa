@@ -19,7 +19,6 @@
     //         <&kp LEFT_ARROW>,
     //         <&kp UP_ARROW>,
     //         <&kp DOWN_ARROW>;
-
     //     tick = <10>;
     //     wait-ms = <5>;
     //     tap-ms = <5>;
@@ -52,10 +51,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp L         &kp U         &kp COMMA                    &kp DOT                                                        &kp F        &kp W  &lt 3 R    &kp Y    &kp P
-&kp E             &kp I         &kp A         &kp O                        &kp MINUS    &kp LS(LG(S))                      &kp LANG2      &kp K        &kp T  &kp N      &kp S    &kp H
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp SEMICOLON  &kp SQT                          &kp LANG1      &kp G        &kp D  &kp M      &kp J    &kp B
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp BSPC                     &mo 1        &lt 4 TAB                          &kp SPACE      &kp RET                                  &kp ESC
+&kp Q             &kp L         &kp U         &kp COMMA  &kp DOT                                       &kp F    &kp W  &lt 3 R  &kp Y  &kp P
+&kp E             &kp I         &kp A         &kp O      &kp MINUS       &kp LS(LG(S))      &kp LANG2  &kp K    &kp T  &kp N    &kp S  &kp H
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V      &kp SEMICOLON   &kp SQT            &kp LANG1  &kp G    &kp D  &kp M    &kp J  &kp B
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp BSPC   &kp LEFT_SHIFT  &mo 1              &kp SPACE  &kp RET                         &kp ESC
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -63,10 +62,10 @@
 
         FN {
             bindings = <
-&kp BSLH    &kp UP      &kp HOME    &kp END     &kp GRAVE                                  &kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9  &kp PG_UP
-&kp LEFT    &kp DOWN    &kp RIGHT   &kp SPACE   &kp EQUAL      &kp LBKT      &kp CAPS      &kp SLASH        &kp N4  &kp N5  &kp N6  &kp PG_DN
-&trans      &trans      &kp TAB     &kp KP_ENTER  &kp KP_PLUS  &kp RBKT      &kp LANG2     &kp KP_MINUS     &kp N1  &kp N2  &kp N3  &kp N0
-&trans      &trans      &trans      &kp DEL     &trans         &trans        &trans        &trans                                   &kp CAPS
+&kp BSLH  &kp UP    &kp HOME   &kp END       &kp GRAVE                             &kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9  &kp PG_UP
+&kp LEFT  &kp DOWN  &kp RIGHT  &kp SPACE     &kp EQUAL    &kp LBKT      &kp CAPS   &kp SLASH        &kp N4  &kp N5  &kp N6  &kp PG_DN
+&trans    &trans    &kp TAB    &kp KP_ENTER  &kp KP_PLUS  &kp RBKT      &kp LANG2  &kp KP_MINUS     &kp N1  &kp N2  &kp N3  &kp N0
+&trans    &trans    &trans     &kp DEL       &trans       &trans        &trans     &trans                                   &kp CAPS
             >;
         };
 
@@ -94,6 +93,15 @@
 &kp F6  &kp F7        &kp F8        &kp F9        &trans  &trans      &trans       &kp C_MUTE    &kp C_VOL_DN  &kp C_VOL_UP  &kp INS       &kp PSCRN
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
+            >;
+        };
+
+        layer_5 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
     };
