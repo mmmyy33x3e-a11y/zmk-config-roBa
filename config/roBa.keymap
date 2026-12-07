@@ -33,6 +33,15 @@
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
         };
+
+        // テンキーの 00。BLE で同じキーが1回にまとめられないよう、間隔と押す時間を 40ms にする（ZMK のドキュメントの推奨は 30ms 以上）
+        dbl_zero: dbl_zero {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <40>;
+            tap-ms = <40>;
+            bindings = <&kp N0 &kp N0>;
+        };
     };
 
     behaviors {
@@ -73,8 +82,8 @@
             bindings = <
 &kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9  &kp PG_UP                             &kp BSLH  &kp UP    &kp HOME   &kp END       &kp GRAVE
 &kp SLASH        &kp N4  &kp N5  &kp N6  &kp PG_DN    &kp LBKT      &kp CAPS   &kp LEFT  &kp DOWN  &kp RIGHT  &kp SPACE     &kp EQUAL
-&kp KP_MINUS     &kp N1  &kp N2  &kp N3  &kp N0       &kp RBKT      &kp LANG2  &trans    &trans    &kp TAB    &kp KP_ENTER  &kp KP_PLUS
-&trans    &trans    &trans     &kp DEL       &trans       &trans        &trans     &trans                                   &kp CAPS
+&kp KP_MINUS     &kp N1  &kp N2  &kp N3  &trans       &kp RBKT      &kp LANG2  &trans    &trans    &kp TAB    &kp KP_ENTER  &kp KP_PLUS
+&trans    &kp N0    &dbl_zero  &kp DEL       &trans       &trans        &trans     &trans                                   &kp CAPS
             >;
         };
 
