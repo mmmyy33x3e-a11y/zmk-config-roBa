@@ -71,9 +71,9 @@
 
         FN {
             bindings = <
-&kp BSLH  &kp UP    &kp HOME   &kp END       &kp GRAVE                             &kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9  &kp PG_UP
-&kp LEFT  &kp DOWN  &kp RIGHT  &kp SPACE     &kp EQUAL    &kp LBKT      &kp CAPS   &kp SLASH        &kp N4  &kp N5  &kp N6  &kp PG_DN
-&trans    &trans    &kp TAB    &kp KP_ENTER  &kp KP_PLUS  &kp RBKT      &kp LANG2  &kp KP_MINUS     &kp N1  &kp N2  &kp N3  &kp N0
+&kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9  &kp PG_UP                             &kp BSLH  &kp UP    &kp HOME   &kp END       &kp GRAVE
+&kp SLASH        &kp N4  &kp N5  &kp N6  &kp PG_DN    &kp LBKT      &kp CAPS   &kp LEFT  &kp DOWN  &kp RIGHT  &kp SPACE     &kp EQUAL
+&kp KP_MINUS     &kp N1  &kp N2  &kp N3  &kp N0       &kp RBKT      &kp LANG2  &trans    &trans    &kp TAB    &kp KP_ENTER  &kp KP_PLUS
 &trans    &trans    &trans     &kp DEL       &trans       &trans        &trans     &trans                                   &kp CAPS
             >;
         };
