@@ -44,6 +44,15 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        // エンコーダでマウスのホイールのスクロール（時計回りで下）。
+        // 1目盛り＝ホイール1段。速さ×0.016 の整数部分が1目盛りで動く段数（80→1段、140→2段）
+        scroll_encoder: scroll_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc MOVE_Y(-80)>, <&msc MOVE_Y(80)>;
+            tap-ms = <25>;
+        };
     };
 
     keymap {
@@ -57,7 +66,7 @@
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp BSPC   &kp LEFT_SHIFT  &mo 1              &lt 4 SPACE  &kp RET                         &kp ESC
             >;
 
-            sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
+            sensor-bindings = <&scroll_encoder>;
         };
 
         FN {
