@@ -8,6 +8,11 @@
     quick-tap-ms = <0>;
 };
 
+// エンコーダが1回転で反応する回数（roBa.dtsi の既定は 10）。半分にしてスクロールの量を減らす
+&sensors {
+    triggers-per-rotation = <5>;
+};
+
 &trackball {
     automouse-layer = <2>;
     scroll-layers = <3>;
@@ -71,7 +76,7 @@
             bindings = <
 &kp Q             &kp L         &kp U         &kp COMMA  &kp DOT                                       &kp F    &kp W  &lt 3 R  &kp Y  &kp P
 &kp E             &kp I         &kp A         &kp O      &kp MINUS       &kp LS(LG(S))      &kp LANG2  &kp K    &kp T  &kp N    &kp S  &kp H
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V      &kp SEMICOLON   &kp SQT            &kp LANG1  &kp G    &kp D  &kp M    &kp J  &kp B
+&kp Z             &kp X         &kp C         &kp V      &kp SEMICOLON   &kp SQT            &kp LANG1  &kp G    &kp D  &kp M    &kp J  &kp B
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp BSPC   &lt 4 SPACE     &mo 1              &kp LEFT_SHIFT  &kp RET                         &kp ESC
             >;
 
