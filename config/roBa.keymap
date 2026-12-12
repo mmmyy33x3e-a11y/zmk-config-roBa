@@ -13,8 +13,9 @@
 &sensors { triggers-per-rotation = <5>; };
 
 &trackball {
-    automouse-layer = <2>;
-    scroll-layers = <3>;
+    // 層の番号: 0 通常 / 1 FN / 2 FKEY_BT / 3 MOUSE / 4 SCROLL。層の並びを変えたら、ここも直す（Keymap Editor は直さない）
+    automouse-layer = <3>;
+    scroll-layers = <4>;
 
     // arrows {
     //     layers = <3>;
