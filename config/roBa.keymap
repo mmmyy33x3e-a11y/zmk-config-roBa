@@ -9,9 +9,8 @@
 };
 
 // エンコーダが1回転で反応する回数（roBa.dtsi の既定は 10）。半分にしてスクロールの量を減らす
-&sensors {
-    triggers-per-rotation = <5>;
-};
+
+&sensors { triggers-per-rotation = <5>; };
 
 &trackball {
     automouse-layer = <2>;
@@ -40,6 +39,7 @@
         };
 
         // テンキーの 00。BLE で同じキーが1回にまとめられないよう、間隔と押す時間を 40ms にする（ZMK のドキュメントの推奨は 30ms 以上）
+
         dbl_zero: dbl_zero {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -61,10 +61,12 @@
 
         // エンコーダでマウスのホイールのスクロール（時計回りで下）。
         // 1目盛り＝ホイール1段。速さ×0.016 の整数部分が1目盛りで動く段数（80→1段、140→2段）
+
         scroll_encoder: scroll_encoder {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc MOVE_Y(-80)>, <&msc MOVE_Y(80)>;
+
             tap-ms = <25>;
         };
     };
@@ -74,10 +76,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp L         &kp U         &kp COMMA  &kp DOT                                       &kp F    &kp W  &lt 3 R  &kp Y  &kp P
-&kp E             &kp I         &kp A         &kp O      &kp MINUS       &kp LS(LG(S))      &kp LANG2  &kp K    &kp T  &kp N    &kp S  &kp H
-&kp Z             &kp X         &kp C         &kp V      &kp SEMICOLON   &kp SQT            &kp LANG1  &kp G    &kp D  &kp M    &kp J  &kp B
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp BSPC   &lt 4 SPACE     &mo 1              &kp LEFT_SHIFT  &kp RET                         &kp ESC
+&kp Q           &kp L         &kp U         &kp COMMA         &kp DOT                                      &kp F        &kp W  &lt 4 R  &kp Y  &kp P
+&kp E           &kp I         &kp A         &kp O             &kp MINUS      &kp LS(LG(S))      &kp LANG2  &kp K        &kp T  &kp N    &kp S  &kp H
+&kp Z           &kp X         &kp C         &kp V             &kp SEMICOLON  &kp SQT            &kp LANG1  &kp G        &kp D  &kp M    &kp J  &kp B
+&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &kp LEFT_CONTROL  &kp BACKSPACE  &kp ENTER          &mo 1      &lt 2 SPACE                         &kp ESC
             >;
 
             sensor-bindings = <&scroll_encoder>;
@@ -85,10 +87,19 @@
 
         FN {
             bindings = <
-&trans           &kp N7  &kp N8  &kp N9  &kp SLASH                                       &kp BSLH   &kp HOME  &kp UP     &kp END       &trans
-&dbl_zero        &kp N4  &kp N5  &kp N6  &kp KP_MULTIPLY  &trans        &kp QMARK  &kp EQUAL  &kp LEFT  &kp DOWN   &kp RIGHT     &trans
-&kp N0           &kp N1  &kp N2  &kp N3  &kp KP_MINUS     &kp KP_PLUS   &kp AT_SIGN  &kp LPAR   &kp RPAR  &kp TAB    &kp KP_ENTER  &kp GRAVE
-&trans    &trans    &trans     &kp DEL       &trans       &trans        &kp DEL    &kp LS(RET)                              &kp CAPS
+&trans     &kp N7  &kp N8  &kp N9  &kp SLASH                                      &kp BSLH    &kp HOME  &kp UP    &kp END    &trans
+&dbl_zero  &kp N4  &kp N5  &kp N6  &kp KP_MULTIPLY  &trans           &kp QMARK    &kp EQUAL   &kp LEFT  &kp DOWN  &kp RIGHT  &trans
+&kp N0     &kp N1  &kp N2  &kp N3  &kp KP_MINUS     &kp KP_PLUS      &kp AT_SIGN  &kp LPAR    &kp RPAR  &kp TAB   &trans     &kp GRAVE
+&trans     &trans  &trans  &trans  &kp DELETE       &kp TAB          &trans       &kp DELETE                                 &kp CAPS
+            >;
+        };
+
+        FKEY_BT {
+            bindings = <
+&kp F12  &kp F7  &kp F8  &kp F9  &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&kp F11  &kp F4  &kp F5  &kp F6  &trans  &trans      &trans       &kp C_MUTE    &kp C_VOL_DN  &kp C_VOL_UP  &kp INS       &kp PSCRN
+&kp F10  &kp F1  &kp F2  &kp F3  &trans  &trans      &bootloader  &kp LBKT      &kp RBKT      &trans        &trans        &bt BT_CLR
+&trans   &trans  &trans  &trans  &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
             >;
         };
 
@@ -107,15 +118,6 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
-            >;
-        };
-
-        FKEY_BT {
-            bindings = <
-&kp F12  &kp F7        &kp F8        &kp F9        &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&kp F11  &kp F4        &kp F5        &kp F6        &trans  &trans      &trans       &kp C_MUTE    &kp C_VOL_DN  &kp C_VOL_UP  &kp INS       &kp PSCRN
-&kp F10  &kp F1        &kp F2        &kp F3        &trans  &trans      &bootloader  &kp LBKT      &kp RBKT      &trans        &trans        &bt BT_CLR
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &kp TAB                                                 &bt BT_CLR_ALL
             >;
         };
 
