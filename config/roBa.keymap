@@ -91,7 +91,7 @@
 &trans     &kp N7  &kp N8  &kp N9  &kp SLASH                                      &kp BSLH    &kp HOME  &kp UP    &kp END    &trans
 &dbl_zero  &kp N4  &kp N5  &kp N6  &kp KP_MULTIPLY  &trans           &kp QMARK    &kp EQUAL   &kp LEFT  &kp DOWN  &kp RIGHT  &trans
 &kp N0     &kp N1  &kp N2  &kp N3  &kp KP_MINUS     &kp KP_PLUS      &kp AT_SIGN  &kp LPAR    &kp RPAR  &kp TAB   &trans     &kp GRAVE
-&trans     &trans  &trans  &kp DELETE  &trans       &kp TAB          &trans       &trans                                     &kp CAPS
+&trans     &trans  &trans  &kp DELETE  &kp LEFT_SHIFT  &kp TAB       &trans       &trans                                     &kp CAPS
             >;
         };
 
