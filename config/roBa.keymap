@@ -80,7 +80,7 @@
 &kp Q           &kp L         &kp U         &kp COMMA         &kp DOT                                      &kp F        &kp W  &lt 4 R  &kp Y  &kp P
 &kp E           &kp I         &kp A         &kp O             &kp MINUS      &kp LS(LG(S))      &kp LANG2  &kp K        &kp T  &kp N    &kp S  &kp H
 &kp Z           &kp X         &kp C         &kp V             &kp SEMICOLON  &kp SQT            &kp LANG1  &kp G        &kp D  &kp M    &kp J  &kp B
-&kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &kp LEFT_CONTROL  &kp BACKSPACE  &kp ENTER          &mo 1      &lt 2 SPACE                         &kp ESC
+&kp LEFT_CONTROL  &kp LEFT_ALT  &kp LEFT_GUI  &kp BACKSPACE  &lt 2 SPACE  &kp ENTER          &mo 1      &kp LEFT_SHIFT                      &kp ESC
             >;
 
             sensor-bindings = <&scroll_encoder>;
@@ -91,7 +91,7 @@
 &trans     &kp N7  &kp N8  &kp N9  &kp SLASH                                      &kp BSLH    &kp HOME  &kp UP    &kp END    &trans
 &dbl_zero  &kp N4  &kp N5  &kp N6  &kp KP_MULTIPLY  &trans           &kp QMARK    &kp EQUAL   &kp LEFT  &kp DOWN  &kp RIGHT  &trans
 &kp N0     &kp N1  &kp N2  &kp N3  &kp KP_MINUS     &kp KP_PLUS      &kp AT_SIGN  &kp LPAR    &kp RPAR  &kp TAB   &trans     &kp GRAVE
-&trans     &trans  &trans  &trans  &kp DELETE       &kp TAB          &trans       &kp DELETE                                 &kp CAPS
+&trans     &trans  &trans  &kp DELETE  &trans       &kp TAB          &trans       &trans                                     &kp CAPS
             >;
         };
 
